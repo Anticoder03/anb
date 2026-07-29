@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday — Premium Landing</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Inter:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js">
+  </script>
+  <!-- GSAP Draggable for wheel -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js">
+  </script>
+
+  <style>
+    /* --------------------------------------------- */
+    /*   GLOBAL RESET & ROOT                          */
+    /* --------------------------------------------- */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0b1a;
+      color: #fff;
+      overflow-x: hidden;
+      cursor: default;
+      -webkit-font-smoothing: antialiased;
+    }
+    :root {
+      --gold: #fbbf24;
+      --pink: #f472b6;
+      --purple: #a78bfa;
+      --cyan: #22d3ee;
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --shadow-glow: 0 0 40px rgba(251, 191, 36, 0.25);
+      --radius-xl: 20px;
+      --radius-2xl: 28px;
+    }
+
+    /* --------------------------------------------- */
+    /*   FONT UTILITIES                              */
+    /* --------------------------------------------- */
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    .font-cursive {
+      font-family: 'Dancing Script', cursive;
+    }
+    .font-sans {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* --------------------------------------------- */
+    /*   GLASSMORPHISM & NEON                        */
+    /* --------------------------------------------- */
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+    }
+    .glass-strong {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .neon-gold {
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.6), 0 0 40px rgba(251, 191, 36, 0.3), 0 0 80px rgba(251, 191, 36, 0.15);
+    }
+    .neon-pink {
+      text-shadow: 0 0 10px rgba(244, 114, 182, 0.6), 0 0 40px rgba(244, 114, 182, 0.3);
+    }
+    .glow-gold {
+      box-shadow: 0 0 30px rgba(251, 191, 36, 0.25), 0 0 60px rgba(251, 191, 36, 0.1);
+    }
+    .glow-pink {
+      box-shadow: 0 0 30px rgba(244, 114, 182, 0.25), 0 0 60px rgba(244, 114, 182, 0.1);
+    }
+
+    /* --------------------------------------------- */
+    /*   GRADIENT TEXT                               */
+    /* --------------------------------------------- */
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b, #f97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .text-gradient-pink {
+      background: linear-gradient(135deg, #f472b6, #ec4899, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .text-gradient-rainbow {
+      background: linear-gradient(90deg, #fbbf24, #f472b6, #a78bfa, #22d3ee, #34d399, #fbbf24);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: rainbow-shift 4s ease infinite;
+    }
+    @keyframes rainbow-shift {
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* --------------------------------------------- */
+    /*   BACKGROUND LAYERS                           */
+    /* --------------------------------------------- */
+    .bg-gradient-dark {
+      background: radial-gradient(ellipse at 20% 50%, #151530 0%, #0b0b1a 70%);
+    }
+    .bg-gradient-hero {
+      background: radial-gradient(ellipse at 50% 0%, #1a1040 0%, #0b0b1a 60%);
+    }
+    .bg-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* --------------------------------------------- */
+    /*   CARD STYLES                                 */
+    /* --------------------------------------------- */
+    .card-hover {
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(251, 191, 36, 0.1);
+    }
+    .gradient-border {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: var(--glass);
+    }
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, var(--gold), var(--pink), var(--purple), var(--gold));
+      background-size: 300% 300%;
+      z-index: -1;
+      animation: border-shimmer 4s ease infinite;
+      opacity: 0.5;
+    }
+    @keyframes border-shimmer {
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* --------------------------------------------- */
+    /*   FLOATING ANIMATIONS                         */
+    /* --------------------------------------------- */
+    .float-slow {
+      animation: float-slow 5s ease-in-out infinite;
+    }
+    .float-medium {
+      animation: float-medium 3.5s ease-in-out infinite;
+    }
+    .float-fast {
+      animation: float-fast 2.5s ease-in-out infinite;
+    }
+    @keyframes float-slow {
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-25px);
+      }
+    }
+    @keyframes float-medium {
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-16px);
+      }
+    }
+    @keyframes float-fast {
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+    .pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    @keyframes pulse-glow {
+      0%,
+      100% {
+        box-shadow: 0 0 20px rgba(251, 191, 36, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(251, 191, 36, 0.5), 0 0 80px rgba(251, 191, 36, 0.2);
+      }
+    }
+    .spin-slow {
+      animation: spin-slow 20s linear infinite;
+    }
+    @keyframes spin-slow {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* --------------------------------------------- */
+    /*   PARTICLES / CONFETTI / CURSOR              */
+    /* --------------------------------------------- */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .confetti-piece {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .emoji-rain-item {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      font-size: 2rem;
+    }
+    .cursor-trail {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      z-index: 99999;
+      mix-blend-mode: screen;
+    }
+
+    #cursor-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.06) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s;
+    }
+
+    /* --------------------------------------------- */
+    /*   RIPPLE                                      */
+    /* --------------------------------------------- */
+    .ripple-effect {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(0);
+      animation: ripple-anim 0.6s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes ripple-anim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* --------------------------------------------- */
+    /*   SCROLL PROGRESS                             */
+    /* --------------------------------------------- */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--pink), var(--purple));
+      z-index: 10000;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+    }
+
+    /* --------------------------------------------- */
+    /*   MAGNETIC BUTTON WRAPPER                     */
+    /* --------------------------------------------- */
+    .magnetic-wrap {
+      display: inline-block;
+      position: relative;
+    }
+
+    /* --------------------------------------------- */
+    /*   TIMELINE                                    */
+    /* --------------------------------------------- */
+    .timeline-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--gold), var(--pink), var(--purple), transparent);
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    .timeline-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 4px solid #0b0b1a;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+    @media (max-width: 768px) {
+      .timeline-line {
+        left: 20px;
+      }
+      .timeline-dot {
+        left: 20px;
+      }
+    }
+
+    /* --------------------------------------------- */
+    /*   LIGHTBOX                                    */
+    /* --------------------------------------------- */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(20px);
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+    }
+    #lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 16px;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
+      transform: scale(0.8);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #lightbox.open img {
+      transform: scale(1);
+    }
+    #lightbox .close-lb {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: 0.3s;
+    }
+    #lightbox .close-lb:hover {
+      opacity: 1;
+    }
+
+    /* --------------------------------------------- */
+    /*   TOAST                                       */
+    /* --------------------------------------------- */
+    #toast-container {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      padding: 14px 24px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* --------------------------------------------- */
+    /*   CAROUSEL                                    */
+    /* --------------------------------------------- */
+    .carousel-track {
+      display: flex;
+      will-change: transform;
+    }
+    .carousel-slide {
+      flex: 0 0 100%;
+      max-width: 100%;
+      padding: 0 8px;
+    }
+
+    /* --------------------------------------------- */
+    /*   WHEEL                                       */
+    /* --------------------------------------------- */
+    #wheel {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      position: relative;
+      cursor: grab;
+      touch-action: none;
+      box-shadow: 0 0 60px rgba(251, 191, 36, 0.2);
+    }
+    #wheel:active {
+      cursor: grabbing;
+    }
+    .wheel-segment {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      clip-path: polygon(50% 50%, 50% 0%, 100% 0%);
+      transform-origin: 50% 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    #wheel-pointer {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.2rem;
+      z-index: 5;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+    }
+
+    /* --------------------------------------------- */
+    /*   SPINNER (LOADING)                           */
+    /* --------------------------------------------- */
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* --------------------------------------------- */
+    /*   MISC                                        */
+    /* --------------------------------------------- */
+    .section-padding {
+      padding: 6rem 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .section-padding {
+        padding: 8rem 2rem;
+      }
+    }
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0b1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 3px;
+    }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    [aria-hidden="true"] {
+      pointer-events: none;
+    }
+
+    /* --------------------------------------------- */
+    /*   GLASS OVERLAY FOR SECTIONS                 */
+    /* --------------------------------------------- */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      margin: 0 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================= -->
+  <!--   SCROLL PROGRESS BAR                         -->
+  <!-- ============================================= -->
+  <div id="scroll-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <!-- ============================================= -->
+  <!--   CURSOR GLOW                                 -->
+  <!-- ============================================= -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ============================================= -->
+  <!--   LIGHTBOX                                    -->
+  <!-- ============================================= -->
+  <div id="lightbox" role="dialog" aria-label="Image lightbox" aria-modal="true">
+    <span class="close-lb" onclick="closeLightbox()" aria-label="Close">&times;</span>
+    <img id="lightbox-img" src="" alt="Enlarged view" />
+  </div>
+
+  <!-- ============================================= -->
+  <!--   TOAST CONTAINER                             -->
+  <!-- ============================================= -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- ============================================= -->
+  <!--   PARTICLES CANVAS / OVERLAY                  -->
+  <!-- ============================================= -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============================================= -->
+  <!--   NAVIGATION                                 -->
+  <!-- ============================================= -->
+  <nav class="fixed top-0 left-0 right-0 z-50 px-4 md:px-8 h-16 flex items-center justify-between glass" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="font-cursive text-2xl text-yellow-400 flex items-center gap-2" aria-label="Back to top">
+      <i class="fa-solid fa-cake-candles"></i> Birthday
+    </a>
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+      <a href="#gallery" class="text-white/60 hover:text-yellow-400 transition-colors">Gallery</a>
+      <a href="#timeline" class="text-white/60 hover:text-yellow-400 transition-colors">Timeline</a>
+      <a href="#wishes" class="text-white/60 hover:text-yellow-400 transition-colors">Wishes</a>
+      <a href="#fun" class="text-white/60 hover:text-yellow-400 transition-colors">Fun</a>
+      <a href="#message" class="text-white/60 hover:text-yellow-400 transition-colors">Message</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <button id="music-toggle" class="w-10 h-10 rounded-full glass flex items-center justify-center text-lg hover:bg-white/10 transition-colors" aria-label="Toggle background music">
+        <i class="fa-solid fa-music"></i>
+      </button>
+      <button id="mobile-menu-toggle" class="md:hidden w-10 h-10 rounded-full glass flex items-center justify-center text-lg" aria-label="Toggle menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 bg-black/90 backdrop-blur-xl flex flex-col items-center justify-center gap-8 text-2xl font-medium hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <button onclick="closeMobileMenu()" class="absolute top-6 right-6 text-3xl text-white/60 hover:text-white" aria-label="Close menu">&times;</button>
+    <a href="#gallery" onclick="closeMobileMenu()" class="hover:text-yellow-400 transition">Gallery</a>
+    <a href="#timeline" onclick="closeMobileMenu()" class="hover:text-yellow-400 transition">Timeline</a>
+    <a href="#wishes" onclick="closeMobileMenu()" class="hover:text-yellow-400 transition">Wishes</a>
+    <a href="#fun" onclick="closeMobileMenu()" class="hover:text-yellow-400 transition">Fun</a>
+    <a href="#message" onclick="closeMobileMenu()" class="hover:text-yellow-400 transition">Message</a>
+  </div>
+
+  <!-- ============================================= -->
+  <!--   HERO SECTION                                -->
+  <!-- ============================================= -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-hero pt-16" aria-label="Hero section">
+    <!-- Floating orbs -->
+    <div class="absolute top-20 left-10 w-64 h-64 bg-pink-500/10 rounded-full blur-3xl float-slow" aria-hidden="true"></div>
+    <div class="absolute bottom-20 right-10 w-80 h-80 bg-yellow-500/10 rounded-full blur-3xl float-medium" aria-hidden="true"></div>
+    <div class="absolute top-1/3 right-1/4 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl float-fast" aria-hidden="true"></div>
+
+    <!-- Stars container -->
+    <div id="stars-container" class="absolute inset-0 overflow-hidden" aria-hidden="true"></div>
+
+    <!-- Balloons -->
+    <div id="hero-balloons" class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <span class="balloon-item absolute text-5xl md:text-6xl float-slow" style="left:10%;bottom:10%;">🎈</span>
+      <span class="balloon-item absolute text-5xl md:text-6xl float-medium" style="left:25%;bottom:15%;">🎈</span>
+      <span class="balloon-item absolute text-5xl md:text-6xl float-fast" style="left:75%;bottom:8%;">🎈</span>
+      <span class="balloon-item absolute text-5xl md:text-6xl float-slow" style="left:85%;bottom:18%;">🎈</span>
+      <span class="balloon-item absolute text-5xl md:text-6xl float-medium" style="left:50%;bottom:5%;">🎈</span>
+    </div>
+
+    <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+      <!-- Subtitle line -->
+      <div class="mb-4 inline-block">
+        <span class="text-xs md:text-sm uppercase tracking-[0.3em] text-yellow-400/80 font-semibold" id="hero-pre-title">Celebrating Another Beautiful Year</span>
+      </div>
+
+      <!-- Main heading -->
+      <h1 class="font-display text-6xl sm:text-7xl md:text-8xl lg:text-9xl xl:text-[8rem] leading-none mb-6 text-gradient-gold neon-gold" id="hero-title">
+        Happy<span class="block md:inline"> Birthday</span>
+      </h1>
+
+      <!-- Name -->
+      <p class="font-cursive text-3xl md:text-5xl text-white/80 mb-4" id="hero-name">— To Someone Amazing —</p>
+
+      <!-- Typewriter -->
+      <p class="text-lg md:text-xl text-white/50 mb-10 h-8" id="typewriter-text" aria-live="polite"></p>
+
+      <!-- CTA buttons -->
+      <div class="flex flex-wrap justify-center gap-4">
+        <button onclick="celebrateNow()" class="magnetic-wrap">
+          <span class="relative inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-gray-900 font-bold rounded-full text-lg shadow-lg hover:shadow-yellow-500/30 transition-all duration-300 group">
+            <i class="fa-solid fa-sparkles text-xl"></i> Celebrate Now
+            <span class="absolute inset-0 rounded-full bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+          </span>
+        </button>
+        <button onclick="scrollToSection('gallery')" class="magnetic-wrap">
+          <span class="relative inline-flex items-center gap-3 px-8 py-4 glass-strong text-white font-semibold rounded-full text-lg border border-white/10 hover:bg-white/[0.12] transition-all duration-300">
+            <i class="fa-solid fa-images text-xl"></i> View Gallery
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30 text-xs animate-bounce" aria-hidden="true">
+      <span>Scroll</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!--   COUNTDOWN TIMER                             -->
+  <!-- ============================================= -->
+  <section class="section-padding relative bg-gradient-dark" aria-label="Birthday countdown">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-sm uppercase tracking-[0.2em] text-white/40 mb-4">Countdown to the next celebration</p>
+      <div class="flex justify-center gap-4 md:gap-8" id="countdown">
+        <div class="glass rounded-2xl px-5 py-4 md:px-8 md:py-6 min-w-[70px] md:min-w-[100px]">
+          <span class="block text-3xl md:text-5xl font-bold text-yellow-400" id="days">00</span>
+          <span class="text-xs md:text-sm text-white/40 uppercase tracking-widest">Days</span>
+        </div>
+        <div class="glass rounded-2xl px-5 py-4 md:px-8 md:py-6 min-w-[70px] md:min-w-[100px]">
+          <span class="block text-3xl md:text-5xl font-bold text-pink-400" id="hours">00</span>
+          <span class="text-xs md:text-sm text-white/40 uppercase tracking-widest">Hours</span>
+        </div>
+        <div class="glass rounded-2xl px-5 py-4 md:px-8 md:py-6 min-w-[70px] md:min-w-[100px]">
+          <span class="block text-3xl md:text-5xl font-bold text-purple-400" id="minutes">00</span>
+          <span class="text-xs md:text-sm text-white/40 uppercase tracking-widest">Mins</span>
+        </div>
+        <div class="glass rounded-2xl px-5 py-4 md:px-8 md:py-6 min-w-[70px] md:min-w-[100px]">
+          <span class="block text-3xl md:text-5xl font-bold text-cyan-400" id="seconds">00</span>
+          <span class="text-xs md:text-sm text-white/40 uppercase tracking-widest">Secs</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!--   GALLERY SECTION                             -->
+  <!-- ============================================= -->
+  <section id="gallery" class="section-padding relative bg-gradient-dark bg-grid" aria-label="Photo gallery">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-[0.3em] text-yellow-400/60">Moments</span>
+        <h2 class="font-display text-4xl md:text-6xl text-gradient-gold mt-2">Beautiful Memories</h2>
+        <p class="text-white/40 mt-3 max-w-lg mx-auto">Every picture tells a story of joy, laughter, and love.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4" id="gallery-grid">
+        <!-- 8 gallery items -->
+        <div class="gallery-item relative rounded-2xl overflow-hidden card-hover cursor-pointer group" data-src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=400&h=400&fit=crop" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=400&h=400&fit=crop&q=60" alt="Birthday cake with candles" loading="lazy" class="w-full h-40 md:h-56 object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute bottom-2 left-2 text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">&#10022; Click to view</div>
+        </div>
+        <div class="gallery-item relative rounded-2xl overflow-hidden card-hover cursor-pointer group" data-src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=400&h=400&fit=crop" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=400&h=400&fit=crop&q=60" alt="Party balloons decoration" loading="lazy" class="w-full h-40 md:h-56 object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute bottom-2 left-2 text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">&#10022; Click to view</div>
+        </div>
+        <div class="gallery-item relative rounded-2xl overflow-hidden card-hover cursor-pointer group" data-src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&h=400&fit=crop" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&h=400&fit=crop&q=60" alt="Gift presents stack" loading="lazy" class="w-full h-40 md:h-56 object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute bottom-2 left-2 text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">&#10022; Click to view</div>
+        </div>
+        <div class="gallery-item relative rounded-2xl overflow-hidden card-hover cursor-pointer group" data-src="https://images.unsplash.com/photo-1529543544282-ea669e5b1e15?w=400&h=400&fit=crop" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1529543544282-ea669e5b1e15?w=400&h=400&fit=crop&q=60" alt="Confetti celebration" loading="lazy" class="w-full h-40 md:h-56 object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute bottom-2 left-2 text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">&#10022; Click to view</div>
+        </div>
+        <div class="gallery-item relative rounded-2xl overflow-hidden card-hover cursor-pointer group" data-src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?w=400&h=400&fit=crop" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?w=400&h=400&fit=crop&q=60" alt="Happy friends party" loading="lazy" class="w-full h-40 md:h-56 object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute bottom-2 left-2 text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">&#10022; Click to view</div>
+        </div>
+        <div class="gallery-item relative rounded-2xl overflow-hidden card-hover cursor-pointer group" data-src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=400&h=400&fit=crop" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=400&h=400&fit=crop&q=60" alt="Birthday dessert table" loading="lazy" class="w-full h-40 md:h-56 object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute bottom-2 left-2 text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">&#10022; Click to view</div>
+        </div>
+        <div class="gallery-item relative rounded-2xl overflow-hidden card-hover cursor-pointer group" data-src="https://images.unsplash.com/photo-1557205462-827dbafd42da?w=400&h=400&fit=crop" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1557205462-827dbafd42da?w=400&h=400&fit=crop&q=60" alt="Colorful party streamers" loading="lazy" class="w-full h-40 md:h-56 object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute bottom-2 left-2 text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">&#10022; Click to view</div>
+        </div>
+        <div class="gallery-item relative rounded-2xl overflow-hidden card-hover cursor-pointer group" data-src="https://images.unsplash.com/photo-1562572159-4efc207f5aff?w=400&h=400&fit=crop" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1562572159-4efc207f5aff?w=400&h=400&fit=crop&q=60" alt="Fireworks celebration" loading="lazy" class="w-full h-40 md:h-56 object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute bottom-2 left-2 text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">&#10022; Click to view</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!--   TIMELINE SECTION                            -->
+  <!-- ============================================= -->
+  <section id="timeline" class="section-padding relative bg-gradient-dark" aria-label="Memory timeline">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-[0.3em] text-pink-400/60">Journey</span>
+        <h2 class="font-display text-4xl md:text-6xl text-gradient-pink mt-2">Memory Timeline</h2>
+        <p class="text-white/40 mt-3 max-w-lg mx-auto">Cherished moments that made this journey beautiful.</p>
+      </div>
+      <div class="relative" id="timeline-container">
+        <div class="timeline-line" aria-hidden="true"></div>
+        <!-- Card 1 -->
+        <div class="timeline-card relative flex flex-col md:flex-row gap-6 mb-16 md:items-center">
+          <div class="timeline-dot" aria-hidden="true" style="top:40px;"></div>
+          <div class="md:w-1/2 md:text-right">
+            <div class="glass rounded-2xl p-5 card-hover gradient-border">
+              <img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=600&h=400&fit=crop&q=70" alt="Birthday celebration memory" loading="lazy" class="w-full h-40 object-cover rounded-xl mb-4" />
+              <span class="text-xs text-yellow-400 font-semibold uppercase tracking-wider">January 15, 2025</span>
+              <h3 class="text-lg font-bold mt-1">The Big Celebration</h3>
+              <p class="text-white/50 text-sm mt-2">A night filled with laughter, cake, and unforgettable moments with loved ones.</p>
+            </div>
+          </div>
+          <div class="hidden md:block md:w-1/2"></div>
+        </div>
+        <!-- Card 2 -->
+        <div class="timeline-card relative flex flex-col md:flex-row gap-6 mb-16 md:items-center">
+          <div class="timeline-dot" aria-hidden="true" style="top:40px;"></div>
+          <div class="hidden md:block md:w-1/2"></div>
+          <div class="md:w-1/2">
+            <div class="glass rounded-2xl p-5 card-hover gradient-border">
+              <img src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=600&h=400&fit=crop&q=70" alt="Surprise party memory" loading="lazy" class="w-full h-40 object-cover rounded-xl mb-4" />
+              <span class="text-xs text-pink-400 font-semibold uppercase tracking-wider">March 22, 2025</span>
+              <h3 class="text-lg font-bold mt-1">Surprise Party</h3>
+              <p class="text-white/50 text-sm mt-2">Everyone came together to create the most magical surprise evening.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="timeline-card relative flex flex-col md:flex-row gap-6 mb-16 md:items-center">
+          <div class="timeline-dot" aria-hidden="true" style="top:40px;"></div>
+          <div class="md:w-1/2 md:text-right">
+            <div class="glass rounded-2xl p-5 card-hover gradient-border">
+              <img src="https://images.unsplash.com/photo-1529543544282-ea669e5b1e15?w=600&h=400&fit=crop&q=70" alt="Adventure trip memory" loading="lazy" class="w-full h-40 object-cover rounded-xl mb-4" />
+              <span class="text-xs text-purple-400 font-semibold uppercase tracking-wider">June 8, 2025</span>
+              <h3 class="text-lg font-bold mt-1">Adventure Awaits</h3>
+              <p class="text-white/50 text-sm mt-2">An epic trip that brought new stories, new friends, and endless joy.</p>
+            </div>
+          </div>
+          <div class="hidden md:block md:w-1/2"></div>
+        </div>
+        <!-- Card 4 -->
+        <div class="timeline-card relative flex flex-col md:flex-row gap-6 md:items-center">
+          <div class="timeline-dot" aria-hidden="true" style="top:40px;"></div>
+          <div class="hidden md:block md:w-1/2"></div>
+          <div class="md:w-1/2">
+            <div class="glass rounded-2xl p-5 card-hover gradient-border">
+              <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=600&h=400&fit=crop&q=70" alt="Quiet celebration memory" loading="lazy" class="w-full h-40 object-cover rounded-xl mb-4" />
+              <span class="text-xs text-cyan-400 font-semibold uppercase tracking-wider">Today</span>
+              <h3 class="text-lg font-bold mt-1">The Best is Yet to Come</h3>
+              <p class="text-white/50 text-sm mt-2">Here's to creating many more beautiful memories together.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!--   WISHES SECTION                              -->
+  <!-- ============================================= -->
+  <section id="wishes" class="section-padding relative bg-gradient-dark bg-grid" aria-label="Birthday wishes">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-[0.3em] text-yellow-400/60">Wishes</span>
+        <h2 class="font-display text-4xl md:text-6xl text-gradient-gold mt-2">Birthday Wishes</h2>
+        <p class="text-white/40 mt-3 max-w-lg mx-auto">A collection of warm wishes sent from the heart.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="wishes-grid">
+        <div class="wish-card glass rounded-2xl p-6 text-center card-hover gradient-border float-medium">
+          <div class="text-4xl mb-4">🎂</div>
+          <h3 class="text-lg font-bold">Sweetest Year</h3>
+          <p class="text-white/50 text-sm mt-2">May your year be filled with sweet moments and delicious surprises!</p>
+        </div>
+        <div class="wish-card glass rounded-2xl p-6 text-center card-hover gradient-border float-slow">
+          <div class="text-4xl mb-4">🎉</div>
+          <h3 class="text-lg font-bold">Endless Celebrations</h3>
+          <p class="text-white/50 text-sm mt-2">May every day feel like a celebration of the amazing person you are.</p>
+        </div>
+        <div class="wish-card glass rounded-2xl p-6 text-center card-hover gradient-border float-fast">
+          <div class="text-4xl mb-4">✨</div>
+          <h3 class="text-lg font-bold">Dreams Come True</h3>
+          <p class="text-white/50 text-sm mt-2">May all your dreams take flight and every wish find its way to you.</p>
+        </div>
+        <div class="wish-card glass rounded-2xl p-6 text-center card-hover gradient-border float-medium">
+          <div class="text-4xl mb-4">💫</div>
+          <h3 class="text-lg font-bold">Shine Bright</h3>
+          <p class="text-white/50 text-sm mt-2">Keep shining your beautiful light and inspiring everyone around you.</p>
+        </div>
+        <div class="wish-card glass rounded-2xl p-6 text-center card-hover gradient-border float-slow">
+          <div class="text-4xl mb-4">❤️</div>
+          <h3 class="text-lg font-bold">Love & Laughter</h3>
+          <p class="text-white/50 text-sm mt-2">May your heart be full of love and your days full of laughter.</p>
+        </div>
+        <div class="wish-card glass rounded-2xl p-6 text-center card-hover gradient-border float-fast">
+          <div class="text-4xl mb-4">🌟</div>
+          <h3 class="text-lg font-bold">New Adventures</h3>
+          <p class="text-white/50 text-sm mt-2">Here's to new horizons, bold adventures, and beautiful beginnings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!--   PHOTO CAROUSEL                              -->
+  <!-- ============================================= -->
+  <section class="section-padding relative bg-gradient-dark" aria-label="Photo carousel">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-[0.3em] text-cyan-400/60">Carousel</span>
+        <h2 class="font-display text-3xl md:text-5xl text-gradient-rainbow mt-2">Moments in Motion</h2>
+      </div>
+      <div class="relative" id="carousel">
+        <div class="overflow-hidden rounded-2xl glass">
+          <div class="carousel-track flex" id="carousel-track">
+            <div class="carousel-slide min-w-full"><img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=800&h=500&fit=crop&q=80" alt="Birthday celebration slide 1" loading="lazy" class="w-full h-64 md:h-80 object-cover" /></div>
+            <div class="carousel-slide min-w-full"><img src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=800&h=500&fit=crop&q=80" alt="Birthday celebration slide 2" loading="lazy" class="w-full h-64 md:h-80 object-cover" /></div>
+            <div class="carousel-slide min-w-full"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&h=500&fit=crop&q=80" alt="Birthday celebration slide 3" loading="lazy" class="w-full h-64 md:h-80 object-cover" /></div>
+            <div class="carousel-slide min-w-full"><img src="https://images.unsplash.com/photo-1529543544282-ea669e5b1e15?w=800&h=500&fit=crop&q=80" alt="Birthday celebration slide 4" loading="lazy" class="w-full h-64 md:h-80 object-cover" /></div>
+            <div class="carousel-slide min-w-full"><img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=800&h=500&fit=crop&q=80" alt="Birthday celebration slide 5" loading="lazy" class="w-full h-64 md:h-80 object-cover" /></div>
+          </div>
+        </div>
+        <button onclick="carouselPrev()" class="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full glass-strong flex items-center justify-center text-white hover:bg-white/20 transition-all z-10" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+        <button onclick="carouselNext()" class="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full glass-strong flex items-center justify-center text-white hover:bg-white/20 transition-all z-10" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="flex justify-center gap-2 mt-4" id="carousel-dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!--   FUN SECTION                                 -->
+  <!-- ============================================= -->
+  <section id="fun" class="section-padding relative bg-gradient-dark bg-grid" aria-label="Fun activities">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-[0.3em] text-purple-400/60">Let's Have Fun</span>
+        <h2 class="font-display text-4xl md:text-6xl text-gradient-pink mt-2">Fun & Games</h2>
+        <p class="text-white/40 mt-3 max-w-lg mx-auto">A little joy, a little magic, and a whole lot of fun.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Quiz -->
+        <div class="glass rounded-2xl p-6 card-hover">
+          <div class="text-3xl mb-3">🧠</div>
+          <h3 class="text-lg font-bold mb-2">Birthday Quiz</h3>
+          <p class="text-white/40 text-sm mb-4" id="quiz-question">What color are birthday balloons usually?</p>
+          <div class="flex flex-wrap gap-2" id="quiz-options">
+            <button onclick="answerQuiz('Red')" class="px-4 py-2 text-sm rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">Red</button>
+            <button onclick="answerQuiz('Blue')" class="px-4 py-2 text-sm rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">Blue</button>
+            <button onclick="answerQuiz('Gold')" class="px-4 py-2 text-sm rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">Gold</button>
+            <button onclick="answerQuiz('All')" class="px-4 py-2 text-sm rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">All of them!</button>
+          </div>
+          <p id="quiz-result" class="text-xs mt-3 text-yellow-400 hidden"></p>
+        </div>
+
+        <!-- Spin the Wheel -->
+        <div class="glass rounded-2xl p-6 card-hover flex flex-col items-center">
+          <div class="text-3xl mb-3">🎡</div>
+          <h3 class="text-lg font-bold mb-2">Spin the Wheel</h3>
+          <div class="relative mb-4">
+            <div id="wheel-pointer">&#9650;</div>
+            <div id="wheel" class="relative mx-auto"></div>
+          </div>
+          <button onclick="spinWheel()" class="px-6 py-2 text-sm rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 text-gray-900 font-bold hover:shadow-lg transition-all">Spin!</button>
+          <p id="wheel-result" class="text-xs mt-3 text-yellow-400 hidden"></p>
+        </div>
+
+        <!-- Fortune / Lucky Number -->
+        <div class="glass rounded-2xl p-6 card-hover">
+          <div class="text-3xl mb-3">🔮</div>
+          <h3 class="text-lg font-bold mb-2">Fortune & Luck</h3>
+          <p class="text-white/40 text-sm mb-3">Your lucky number & fortune await!</p>
+          <button onclick="showFortune()" class="px-6 py-2 text-sm rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition mb-2 w-full">Get Fortune</button>
+          <button onclick="luckyNumber()" class="px-6 py-2 text-sm rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition w-full">Lucky Number</button>
+          <p id="fortune-result" class="text-xs mt-3 text-pink-400 hidden"></p>
+          <p id="lucky-result" class="text-xs mt-1 text-cyan-400 hidden"></p>
+        </div>
+
+        <!-- Birthday Facts -->
+        <div class="glass rounded-2xl p-6 card-hover">
+          <div class="text-3xl mb-3">📖</div>
+          <h3 class="text-lg font-bold mb-2">Birthday Facts</h3>
+          <p class="text-white/50 text-sm" id="fact-text">Did you know? The first birthday cake was made in ancient Rome.</p>
+          <button onclick="newFact()" class="mt-4 px-6 py-2 text-sm rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">New Fact</button>
+        </div>
+
+        <!-- Random Compliment -->
+        <div class="glass rounded-2xl p-6 card-hover">
+          <div class="text-3xl mb-3">💬</div>
+          <h3 class="text-lg font-bold mb-2">Random Compliment</h3>
+          <p class="text-white/50 text-sm italic" id="compliment-text">"You light up every room you enter."</p>
+          <button onclick="newCompliment()" class="mt-4 px-6 py-2 text-sm rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition">Another!</button>
+        </div>
+
+        <!-- Emoji Rain -->
+        <div class="glass rounded-2xl p-6 card-hover flex flex-col items-center">
+          <div class="text-3xl mb-3">🌈</div>
+          <h3 class="text-lg font-bold mb-2">Emoji Rain</h3>
+          <p class="text-white/40 text-sm mb-3 text-center">Make it rain joy!</p>
+          <button onclick="emojiRain()" class="px-6 py-2 text-sm rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold hover:shadow-lg transition-all"><i class="fa-solid fa-cloud-rain mr-1"></i> Rain Emojis</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!--   GIFT & CAKE INTERACTION SECTION             -->
+  <!-- ============================================= -->
+  <section id="interact" class="section-padding relative bg-gradient-dark" aria-label="Interactive gifts">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="text-center mb-12">
+        <span class="text-xs uppercase tracking-[0.3em] text-yellow-400/60">Interactive</span>
+        <h2 class="font-display text-4xl md:text-6xl text-gradient-gold mt-2">Play & Celebrate</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Gift Box -->
+        <div class="glass rounded-3xl p-8 card-hover flex flex-col items-center">
+          <div id="gift-box" class="text-8xl md:text-9xl cursor-pointer select-none transition-transform duration-300 hover:scale-110" onclick="openGift()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openGift()" aria-label="Open gift box">
+            🎁
+          </div>
+          <p id="gift-label" class="text-white/50 mt-4 text-sm">Click the gift to open!</p>
+          <div id="gift-surprise" class="hidden mt-6">
+            <p class="text-2xl font-cursive text-yellow-400">&#127881; Surprise! You are amazing! &#127881;</p>
+            <div class="flex justify-center gap-2 mt-3 text-2xl">🎊🎉🎈🎂</div>
+          </div>
+        </div>
+        <!-- Cake with Candles -->
+        <div class="glass rounded-3xl p-8 card-hover flex flex-col items-center">
+          <div id="cake-container" class="relative text-8xl md:text-9xl select-none" role="img" aria-label="Birthday cake with candles">
+            <span id="cake-emoji">🎂</span>
+            <div id="candle-flames" class="absolute -top-4 left-1/2 -translate-x-1/2 flex gap-1 text-2xl" aria-hidden="true">
+              <span class="candle">🕯️</span>
+              <span class="candle">🕯️</span>
+              <span class="candle">🕯️</span>
+            </div>
+          </div>
+          <button onclick="blowCandles()" class="mt-6 px-8 py-3 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 text-gray-900 font-bold hover:shadow-lg transition-all">
+            <i class="fa-regular fa-face-smile-wink mr-2"></i> Blow Candles
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!--   BIRTHDAY MESSAGE (glassmorphism card)       -->
+  <!-- ============================================= -->
+  <section id="message" class="section-padding relative bg-gradient-dark bg-grid" aria-label="Birthday message">
+    <div class="max-w-3xl mx-auto">
+      <div class="glass-strong rounded-3xl p-8 md:p-16 text-center relative overflow-hidden glow-gold" id="message-card">
+        <div class="shimmer-overlay absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <div class="relative z-10">
+          <div class="text-5xl mb-6">💌</div>
+          <span class="text-xs uppercase tracking-[0.3em] text-yellow-400/70">A Special Note</span>
+          <h2 class="font-display text-4xl md:text-5xl text-gradient-gold mt-3 mb-6">For You</h2>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-yellow-400 to-pink-400 mx-auto mb-6"></div>
+          <blockquote class="font-cursive text-2xl md:text-3xl text-white/80 leading-relaxed">
+            "Another year around the sun, another chapter to be written. May your story be filled with love, laughter, and everything you've ever wished for."
+          </blockquote>
+          <div class="flex justify-center gap-4 mt-8 text-2xl">
+            <span>🎂</span><span>🎈</span><span>🎉</span><span>🎊</span><span>🎁</span><span>💫</span>
+          </div>
+          <p class="text-white/30 text-sm mt-8 font-cursive text-xl">— Happy Birthday —</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!--   CELEBRATION TRIGGER                         -->
+  <!-- ============================================= -->
+  <section class="section-padding text-center relative bg-gradient-dark" aria-label="Celebration trigger">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="font-display text-4xl md:text-6xl text-gradient-rainbow mb-6">Ready to Celebrate?</h2>
+      <p class="text-white/40 mb-8 max-w-md mx-auto">Hit the button and let the magic begin — confetti, fireworks, music, and more!</p>
+      <button onclick="celebrateNow()" class="magnetic-wrap">
+        <span class="relative inline-flex items-center gap-3 px-12 py-5 bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-600 text-white font-bold rounded-full text-xl shadow-2xl hover:shadow-yellow-500/30 transition-all duration-300 pulse-glow group">
+          <i class="fa-solid fa-sparkles text-2xl"></i> Celebrate!
+          <span class="absolute inset-0 rounded-full bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!--   FOOTER                                      -->
+  <!-- ============================================= -->
+  <footer class="section-padding relative bg-gradient-dark border-t border-white/5" role="contentinfo">
+    <div class="max-w-4xl mx-auto text-center">
+      <!-- Animated social icons -->
+      <div class="flex justify-center gap-4 mb-8" id="social-icons">
+        <a href="#" class="w-12 h-12 rounded-full glass flex items-center justify-center text-xl hover:bg-yellow-400/20 hover:text-yellow-400 transition-all" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="w-12 h-12 rounded-full glass flex items-center justify-center text-xl hover:bg-pink-400/20 hover:text-pink-400 transition-all" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="w-12 h-12 rounded-full glass flex items-center justify-center text-xl hover:bg-cyan-400/20 hover:text-cyan-400 transition-all" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#" class="w-12 h-12 rounded-full glass flex items-center justify-center text-xl hover:bg-purple-400/20 hover:text-purple-400 transition-all" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+      <p class="font-cursive text-2xl text-white/60 mb-4">Thank you for being you.</p>
+      <p class="text-white/20 text-sm">&copy; 2025 &mdash; Made with <i class="fa-solid fa-heart text-red-400/60"></i> for someone truly special</p>
+      <!-- Floating stars in footer -->
+      <div id="footer-stars" class="mt-6 flex justify-center gap-3 text-lg" aria-hidden="true">
+        <span class="float-slow">✨</span>
+        <span class="float-medium">⭐</span>
+        <span class="float-fast">✨</span>
+        <span class="float-slow">🌟</span>
+        <span class="float-medium">✨</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================= -->
+  <!--   JAVASCRIPT — ALL MODULES                    -->
+  <!-- ============================================= -->
+  <script>
+    /* ============================================================
+       MODULE : GSAP REGISTRATION & GLOBALS
+       ============================================================ */
+    gsap.registerPlugin(ScrollTrigger, Draggable);
+    let isMusicPlaying = false;
+    let audioCtx = null;
+
+    /* ============================================================
+       MODULE : TYPEWRITER
+       ============================================================ */
+    const typewriterEl = document.getElementById('typewriter-text');
+    const messages = [
+      'Another year of being absolutely amazing! 🎉',
+      'Time to celebrate YOU — the world is better with you in it ✨',
+      'Let the confetti fly, the music play, and the joy begin! 🎶',
+      'You are loved, cherished, and one of a kind. Happy Birthday! 💛'
+    ];
+    let msgIdx = 0,
+      charIdx = 0,
+      isDeleting = false;
+
+    function typeEffect() {
+      const current = messages[msgIdx];
+      if (!isDeleting) {
+        typewriterEl.textContent = current.substring(0, charIdx++);
+        if (charIdx > current.length) { isDeleting = true;
+          setTimeout(typeEffect, 2500); return; }
+      } else {
+        typewriterEl.textContent = current.substring(0, charIdx--);
+        if (charIdx < 0) { isDeleting = false;
+          charIdx = 0;
+          msgIdx = (msgIdx + 1) % messages.length; }
+      }
+      setTimeout(typeEffect, isDeleting ? 35 : 75);
+    }
+
+    /* ============================================================
+       MODULE : BACKGROUND PARTICLES (Canvas)
+       ============================================================ */
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.speedY = (Math.random() - 0.5) * 0.4;
+        this.opacity = Math.random() * 0.5 + 0.1;
+        this.color = ['#fbbf24', '#f472b6', '#a78bfa', '#22d3ee', '#34d399'][Math.floor(Math.random() * 5)];
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = this.opacity;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update();
+        p.draw(); });
+      // Draw connections
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      }
+      animId = requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    /* ============================================================
+       MODULE : STARS IN HERO
+       ============================================================ */
+    const starsContainer = document.getElementById('stars-container');
+    for (let i = 0; i < 100; i++) {
+      const star = document.createElement('span');
+      star.textContent = '✦';
+      const size = Math.random() * 10 + 6;
+      star.style.cssText =
+        `position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${size}px;color:rgba(255,255,255,${Math.random()*0.3+0.05});animation:float-slow ${Math.random()*4+3}s ease-in-out infinite;animation-delay:${Math.random()*3}s;`;
+      starsContainer.appendChild(star);
+    }
+
+    /* ============================================================
+       MODULE : CURSOR GLOW / PARALLAX
+       ============================================================ */
+    const cursorGlow = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+    });
+
+    /* ============================================================
+       MODULE : CURSOR TRAIL
+       ============================================================ */
+    const trailHistory = [];
+
+    function createTrailDot(x, y) {
+      const dot = document.createElement('div');
+      dot.className = 'cursor-trail';
+      const size = Math.random() * 12 + 6;
+      const colors = ['#fbbf24', '#f472b6', '#a78bfa', '#22d3ee'];
+      dot.style.cssText =
+        `width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};left:${x}px;top:${y}px;opacity:0.6;`;
+      document.body.appendChild(dot);
+      gsap.to(dot, {
+        duration: 0.8,
+        scale: 0,
+        opacity: 0,
+        ease: 'power2.out',
+        onComplete: () => dot.remove()
+      });
+    }
+
+    let trailThrottle = 0;
+    document.addEventListener('mousemove', (e) => {
+      trailThrottle++;
+      if (trailThrottle % 4 === 0) createTrailDot(e.clientX, e.clientY);
+    });
+
+    /* ============================================================
+       MODULE : RIPPLE CLICK EFFECT
+       ============================================================ */
+    document.addEventListener('click', (e) => {
+      const ripple = document.createElement('div');
+      ripple.className = 'ripple-effect';
+      const size = 30;
+      ripple.style.cssText =
+        `width:${size}px;height:${size}px;left:${e.clientX-size/2}px;top:${e.clientY-size/2}px;`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+
+    /* ============================================================
+       MODULE : MAGNETIC BUTTONS
+       ============================================================ */
+    document.querySelectorAll('.magnetic-wrap').forEach(wrap => {
+      wrap.addEventListener('mousemove', (e) => {
+        const rect = wrap.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        gsap.to(wrap.querySelector('span'), { duration: 0.4, x: x * 0.3, y: y * 0.3, ease: 'power2.out' });
+      });
+      wrap.addEventListener('mouseleave', () => {
+        gsap.to(wrap.querySelector('span'), { duration: 0.6, x: 0, y: 0, ease: 'elastic.out(1,0.3)' });
+      });
+    });
+
+    /* ============================================================
+       MODULE : SCROLL PROGRESS
+       ============================================================ */
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + '%';
+      progressBar.setAttribute('aria-valuenow', Math.round(progress));
+    });
+
+    /* ============================================================
+       MODULE : LIGHTBOX
+       ============================================================ */
+    function openLightbox(el) {
+      const src = el.getAttribute('data-src') || el.querySelector('img')?.src;
+      if (!src) return;
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      lb.style.display = 'flex';
+      gsap.to(lb, { duration: 0.3, opacity: 1 });
+      setTimeout(() => lb.classList.add('open'), 50);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('open');
+      gsap.to(lb, { duration: 0.3, opacity: 0, onComplete: () => { lb.style.display = 'none';
+          document.body.style.overflow = ''; } });
+    }
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    /* ============================================================
+       MODULE : TOAST NOTIFICATIONS
+       ============================================================ */
+    function showToast(message, icon) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast-item';
+      toast.innerHTML = `<span>${icon || '🎉'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      gsap.fromTo(toast, { x: 80, opacity: 0 }, { duration: 0.5, x: 0, opacity: 1, ease: 'back.out(2)' });
+      setTimeout(() => {
+        gsap.to(toast, { duration: 0.4, x: 80, opacity: 0, onComplete: () => toast.remove() });
+      }, 3000);
+    }
+
+    /* ============================================================
+       MODULE : CONFETTI / FIREWORKS
+       ============================================================ */
+    function launchConfetti(count = 120) {
+      const colors = ['#fbbf24', '#f472b6', '#a78bfa', '#22d3ee', '#34d399', '#f87171', '#fb923c', '#e879f9'];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        const size = Math.random() * 10 + 5;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const isCircle = Math.random() > 0.5;
+        piece.style.cssText =
+          `width:${size}px;height:${isCircle?size:size*0.6}px;background:${color};border-radius:${isCircle?'50%':'2px'};left:${Math.random()*100}vw;top:-20px;`;
+        document.body.appendChild(piece);
+        gsap.to(piece, {
+          duration: Math.random() * 2.5 + 1.5,
+          y: window.innerHeight + 100,
+          x: (Math.random() - 0.5) * 400,
+          rotation: Math.random() * 720 - 360,
+          ease: 'power1.out',
+          delay: Math.random() * 0.6,
+          onComplete: () => piece.remove()
+        });
+      }
+    }
+
+    function launchFireworks() {
+      for (let burst = 0; burst < 5; burst++) {
+        setTimeout(() => {
+          const cx = Math.random() * window.innerWidth;
+          const cy = Math.random() * window.innerHeight * 0.6;
+          const colors = ['#fbbf24', '#f472b6', '#a78bfa', '#22d3ee', '#34d399', '#f87171'];
+          for (let i = 0; i < 30; i++) {
+            const spark = document.createElement('div');
+            spark.className = 'confetti-piece';
+            const size = Math.random() * 6 + 3;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            spark.style.cssText =
+              `width:${size}px;height:${size}px;background:${color};border-radius:50%;left:${cx}px;top:${cy}px;`;
+            document.body.appendChild(spark);
+            const angle = (i / 30) * Math.PI * 2;
+            const dist = Math.random() * 150 + 50;
+            gsap.to(spark, {
+              duration: Math.random() + 0.8,
+              x: Math.cos(angle) * dist,
+              y: Math.sin(angle) * dist,
+              opacity: 0,
+              scale: 0,
+              ease: 'power2.out',
+              onComplete: () => spark.remove()
+            });
+          }
+        }, burst * 400);
+      }
+    }
+
+    /* ============================================================
+       MODULE : EMOJI RAIN
+       ============================================================ */
+    let emojiRainInterval = null;
+
+    function emojiRain() {
+      if (emojiRainInterval) { clearInterval(emojiRainInterval);
+        emojiRainInterval = null;
+        showToast('Emoji rain stopped', '☔'); return; }
+      const emojis = ['🎉', '🎊', '🎈', '🎂', '🎁', '💫', '✨', '❤️', '💛', '💜', '🌟', '🥳'];
+      showToast('Emoji rain started!', '🌈');
+      emojiRainInterval = setInterval(() => {
+        const el = document.createElement('div');
+        el.className = 'emoji-rain-item';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.top = '-40px';
+        el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+        document.body.appendChild(el);
+        gsap.to(el, {
+          duration: Math.random() * 3 + 2,
+          y: window.innerHeight + 60,
+          x: (Math.random() - 0.5) * 150,
+          rotation: Math.random() * 360,
+          ease: 'power1.in',
+          onComplete: () => el.remove()
+        });
+      }, 120);
+      setTimeout(() => { if (emojiRainInterval) { clearInterval(emojiRainInterval);
+          emojiRainInterval = null; } }, 8000);
+    }
+
+    /* ============================================================
+       MODULE : CELEBRATE NOW
+       ============================================================ */
+    function celebrateNow() {
+      launchConfetti(150);
+      launchFireworks();
+      createFloatingHearts();
+      shakeCake();
+      showToast('🎊 Celebration time!', '🎉');
+      // Screen glow flash
+      const flash = document.createElement('div');
+      flash.style.cssText =
+        'position:fixed;inset:0;background:rgba(251,191,36,0.08);pointer-events:none;z-index:9998;transition:opacity 0.8s;';
+      document.body.appendChild(flash);
+      gsap.to(flash, { duration: 0.3, opacity: 0, delay: 0.5, onComplete: () => flash.remove() });
+      // Animate hero title
+      gsap.fromTo('#hero-title', { scale: 1 }, { duration: 0.15, scale: 1.04, yoyo: true, repeat: 5,
+        ease: 'power1.inOut' });
+      // Try to play music
+      if (!isMusicPlaying) toggleMusic();
+    }
+
+    /* ============================================================
+       MODULE : FLOATING HEARTS
+       ============================================================ */
+    function createFloatingHearts(count = 20) {
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.textContent = ['❤️', '💛', '💜', '💖', '💗', '💘'][Math.floor(Math.random() * 6)];
+        heart.style.cssText =
+          `position:fixed;pointer-events:none;z-index:9997;font-size:${Math.random()*20+20}px;left:${Math.random()*100}vw;bottom:0;`;
+        document.body.appendChild(heart);
+        gsap.to(heart, {
+          duration: Math.random() * 3 + 3,
+          y: -(window.innerHeight + 100),
+          x: (Math.random() - 0.5) * 200,
+          rotation: Math.random() * 360,
+          opacity: 0,
+          ease: 'power2.out',
+          onComplete: () => heart.remove()
+        });
+      }
+    }
+
+    /* ============================================================
+       MODULE : GIFT BOX INTERACTION
+       ============================================================ */
+    function openGift() {
+      const box = document.getElementById('gift-box');
+      const label = document.getElementById('gift-label');
+      const surprise = document.getElementById('gift-surprise');
+      gsap.to(box, { duration: 0.3, scale: 1.4, rotation: 15, yoyo: true, repeat: 1, ease: 'power2.inOut' });
+      setTimeout(() => {
+        box.textContent = '🎊';
+        label.textContent = 'Surprise!';
+        surprise.classList.remove('hidden');
+        gsap.from('#gift-surprise', { duration: 0.6, scale: 0, opacity: 0, ease: 'back.out(2)' });
+        launchConfetti(50);
+        showToast('🎁 Gift opened!', '🎁');
+      }, 400);
+    }
+
+    /* ============================================================
+       MODULE : CAKE & BLOW CANDLES
+       ============================================================ */
+    function blowCandles() {
+      const flames = document.getElementById('candle-flames');
+      const cake = document.getElementById('cake-emoji');
+      gsap.to(flames, { duration: 0.3, scale: 1.5, opacity: 0, ease: 'power2.out' });
+      gsap.to(cake, { duration: 0.1, scale: 1.05, yoyo: true, repeat: 6, ease: 'power1.inOut' });
+      setTimeout(() => {
+        flames.innerHTML = '';
+        showToast('💨 Whoosh! Candles blown out!', '🕯️');
+        launchConfetti(40);
+      }, 500);
+    }
+
+    function shakeCake() {
+      const cake = document.getElementById('cake-emoji');
+      if (cake) gsap.to(cake, { duration: 0.1, scale: 1.05, yoyo: true, repeat: 4, ease: 'power1.inOut' });
+    }
+
+    /* ============================================================
+       MODULE : MUSIC TOGGLE (Web Audio API — happy tone)
+       ============================================================ */
+    function toggleMusic() {
+      const icon = document.querySelector('#music-toggle i');
+      if (!audioCtx) {
+        audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+      }
+      if (isMusicPlaying) {
+        audioCtx.suspend();
+        isMusicPlaying = false;
+        icon.className = 'fa-solid fa-music';
+        showToast('Music paused', '🎵');
+      } else {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isMusicPlaying = true;
+        icon.className = 'fa-solid fa-circle-pause';
+        playHappyTune();
+        showToast('🎶 Birthday music started!', '🎵');
+      }
+    }
+    document.getElementById('music-toggle').addEventListener('click', toggleMusic);
+
+    function playHappyTune() {
+      if (!audioCtx || !isMusicPlaying) return;
+      const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 1046.5, 783.99, 659.25, 523.25];
+      const durations = [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.6, 0.3, 0.3, 0.6];
+      let time = audioCtx.currentTime + 0.1;
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + durations[i]);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(time);
+        osc.stop(time + durations[i] + 0.05);
+        time += durations[i];
+      });
+      // Loop
+      setTimeout(() => { if (isMusicPlaying) playHappyTune(); }, (time - audioCtx.currentTime) * 1000 + 2000);
+    }
+
+    /* ============================================================
+       MODULE : COUNTDOWN TIMER
+       ============================================================ */
+    function updateCountdown() {
+      const now = new Date();
+      const nextBirthday = new Date(now.getFullYear() + 1, 0, 1); // target: Jan 1 next year
+      const diff = nextBirthday - now;
+      if (diff <= 0) { document.getElementById('days').textContent = '🎉'; return; }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* ============================================================
+       MODULE : CAROUSEL (GSAP)
+       ============================================================ */
+    let carouselIndex = 0;
+    const carouselTrack = document.getElementById('carousel-track');
+    const slides = carouselTrack.querySelectorAll('.carousel-slide');
+    const totalSlides = slides.length;
+    const dotsContainer = document.getElementById('carousel-dots');
+    let carouselAuto = true;
+    let carouselInterval;
+
+    function buildDots() {
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i===carouselIndex?'bg-yellow-400 w-6':'bg-white/20 hover:bg-white/40'}`;
+        dot.setAttribute('aria-label', `Go to slide ${i+1}`);
+        dot.addEventListener('click', () => { goToSlide(i);
+          resetCarouselAuto(); });
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function goToSlide(idx) {
+      carouselIndex = ((idx % totalSlides) + totalSlides) % totalSlides;
+      const offset = -carouselIndex * 100;
+      gsap.to(carouselTrack, { duration: 0.6, x: offset + '%', ease: 'power3.out' });
+      document.querySelectorAll('#carousel-dots button').forEach((dot, i) => {
+        dot.className =
+          `w-2 h-2 rounded-full transition-all duration-300 ${i===carouselIndex?'bg-yellow-400 w-6':'bg-white/20 hover:bg-white/40'}`;
+      });
+    }
+
+    function carouselNext() { goToSlide(carouselIndex + 1);
+      resetCarouselAuto(); }
+
+    function carouselPrev() { goToSlide(carouselIndex - 1);
+      resetCarouselAuto(); }
+
+    function resetCarouselAuto() {
+      clearInterval(carouselInterval);
+      carouselInterval = setInterval(() => { if (carouselAuto) goToSlide(carouselIndex + 1); }, 4000);
+    }
+    buildDots();
+    carouselInterval = setInterval(() => { if (carouselAuto) goToSlide(carouselIndex + 1); }, 4000);
+    document.getElementById('carousel')?.addEventListener('mouseenter', () => { carouselAuto = false; });
+    document.getElementById('carousel')?.addEventListener('mouseleave', () => { carouselAuto = true; });
+
+    // Swipe support
+    let touchStartX = 0,
+      touchEndX = 0;
+    const carouselEl = document.getElementById('carousel');
+    if (carouselEl) {
+      carouselEl.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      carouselEl.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) carouselNext();
+          else carouselPrev();
+        }
+      }, { passive: true });
+    }
+
+    /* ============================================================
+       MODULE : BIRTHDAY QUIZ
+       ============================================================ */
+    let quizAnswered = false;
+
+    function answerQuiz(answer) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const result = document.getElementById('quiz-result');
+      result.classList.remove('hidden');
+      if (answer === 'All') {
+        result.textContent = '🎉 Correct! All colors make a party beautiful!';
+        launchConfetti(30);
+      } else {
+        result.textContent = '🤔 Almost! Try "All of them!" — variety is the spice of life!';
+      }
+      document.querySelectorAll('#quiz-options button').forEach(b => b.disabled = true);
+      setTimeout(() => {
+        quizAnswered = false;
+        result.classList.add('hidden');
+        document.querySelectorAll('#quiz-options button').forEach(b => b.disabled = false);
+      }, 4000);
+    }
+
+    /* ============================================================
+       MODULE : SPIN THE WHEEL
+       ============================================================ */
+    const wheelEl = document.getElementById('wheel');
+    const wheelPrizes = ['🎉', '🎊', '🎂', '🎁', '💫', '🌟', '❤️', '🥳'];
+    let wheelRotation = 0;
+    let spinning = false;
+
+    function buildWheel() {
+      wheelEl.innerHTML = '';
+      const segAngle = 360 / wheelPrizes.length;
+      wheelPrizes.forEach((prize, i) => {
+        const seg = document.createElement('div');
+        const colors = ['#fbbf24', '#f472b6', '#a78bfa', '#22d3ee', '#34d399', '#f87171', '#fb923c', '#e879f9'];
+        seg.style.cssText =
+          `position:absolute;width:100%;height:100%;clip-path:polygon(50% 50%, 50% 0%, 100% 0%);transform-origin:50% 50%;transform:rotate(${i*segAngle}deg);background:${colors[i]};border-radius:50%;`;
+        const label = document.createElement('span');
+        label.textContent = prize;
+        label.style.cssText =
+          `position:absolute;top:20%;left:60%;transform:rotate(${segAngle/2}deg);font-size:1.8rem;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));`;
+        seg.appendChild(label);
+        wheelEl.appendChild(seg);
+      });
+    }
+    buildWheel();
+
+    function spinWheel() {
+      if (spinning) return;
+      spinning = true;
+      const resultEl = document.getElementById('wheel-result');
+      resultEl.classList.add('hidden');
+      const spinDeg = 1500 + Math.random() * 500;
+      wheelRotation += spinDeg;
+      gsap.to(wheelEl, {
+        duration: 3,
+        rotation: wheelRotation,
+        ease: 'power4.out',
+        onComplete: () => {
+          spinning = false;
+          const normalized = wheelRotation % 360;
+          const idx = Math.floor(((360 - (normalized % 360)) / 360) * wheelPrizes.length) % wheelPrizes.length;
+          resultEl.textContent = `🎯 You won: ${wheelPrizes[idx]} !`;
+          resultEl.classList.remove('hidden');
+          launchConfetti(20);
+        }
+      });
+    }
+
+    /* ============================================================
+       MODULE : FORTUNE & LUCKY NUMBER
+       ============================================================ */
+    const fortunes = [
+      'Great joy is coming your way! 🌟',
+      'Adventure awaits around the corner! 🗺️',
+      'Someone is thinking of you right now. 💭',
+      'A surprise will brighten your week! 🎁',
+      'Your smile will light up someone\'s day. ☀️',
+      'Good news is on its way to you! 📨',
+      'Trust the timing of your life. ⏳',
+      'Happiness is closer than you think. 💛'
+    ];
+
+    function showFortune() {
+      const el = document.getElementById('fortune-result');
+      el.textContent = '🔮 ' + fortunes[Math.floor(Math.random() * fortunes.length)];
+      el.classList.remove('hidden');
+      gsap.fromTo(el, { scale: 0.5, opacity: 0 }, { duration: 0.5, scale: 1, opacity: 1, ease: 'back.out(2)' });
+    }
+
+    function luckyNumber() {
+      const el = document.getElementById('lucky-result');
+      const num = Math.floor(Math.random() * 100) + 1;
+      el.textContent = '🍀 Your lucky number: ' + num;
+      el.classList.remove('hidden');
+      gsap.fromTo(el, { scale: 0.5, opacity: 0 }, { duration: 0.5, scale: 1, opacity: 1, ease: 'back.out(2)' });
+    }
+
+    /* ============================================================
+       MODULE : BIRTHDAY FACTS
+       ============================================================ */
+    const facts = [
+      'The first birthday cake was made in ancient Rome.',
+      'The Happy Birthday song was originally called "Good Morning to All".',
+      'More than 25 million birthday cards are sent each year in the US.',
+      'The tradition of birthday candles started in ancient Greece.',
+      'The world\'s largest birthday cake weighed over 128,000 pounds.',
+      'In some cultures, the birthday person is lifted by their age in chairs.',
+      'The phrase "Happy Birthday" wasn\'t used until the late 1800s.',
+      'About 1 in 10 people share their birthday with a celebrity.'
+    ];
+    let factIdx = 0;
+
+    function newFact() {
+      factIdx = (factIdx + 1) % facts.length;
+      const el = document.getElementById('fact-text');
+      gsap.to(el, { duration: 0.3, opacity: 0, onComplete: () => {
+          el.textContent = 'Did you know? ' + facts[factIdx];
+          gsap.to(el, { duration: 0.5, opacity: 1 });
+        } });
+    }
+
+    /* ============================================================
+       MODULE : RANDOM COMPLIMENTS
+       ============================================================ */
+    const compliments = [
+      'You light up every room you enter.',
+      'Your kindness is contagious.',
+      'You have the best laugh in the world.',
+      'You make the world a better place.',
+      'Your strength inspires everyone around you.',
+      'You have a heart of gold.',
+      'You are one of a kind — truly irreplaceable.',
+      'Your energy is absolutely magnetic.',
+      'You bring out the best in people.',
+      'You are more amazing than you realize.'
+    ];
+
+    function newCompliment() {
+      const el = document.getElementById('compliment-text');
+      const c = compliments[Math.floor(Math.random() * compliments.length)];
+      gsap.to(el, { duration: 0.3, opacity: 0, onComplete: () => {
+          el.textContent = '"' + c + '"';
+          gsap.to(el, { duration: 0.5, opacity: 1 });
+        } });
+    }
+
+    /* ============================================================
+       MODULE : GSAP SCROLL ANIMATIONS
+       ============================================================ */
+    // Hero intro timeline
+    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTl
+      .from('#hero-pre-title', { duration: 0.8, y: 30, opacity: 0 })
+      .from('#hero-title', { duration: 1.2, scale: 0.5, rotation: -5, opacity: 0, ease: 'elastic.out(1,0.3)' }, '-=0.4')
+      .from('#hero-name', { duration: 0.8, y: 40, opacity: 0 }, '-=0.6')
+      .from('#typewriter-text', { duration: 0.6, y: 20, opacity: 0 }, '-=0.4')
+      .from('.magnetic-wrap', { duration: 0.6, y: 30, opacity: 0, stagger: 0.15 }, '-=0.3')
+      .from('.balloon-item', { duration: 1, y: 200, opacity: 0, stagger: 0.15, ease: 'back.out(2)' }, '-=0.8');
+
+    // Gallery stagger
+    gsap.from('.gallery-item', {
+      scrollTrigger: { trigger: '#gallery-grid', start: 'top 85%' },
+      duration: 0.7,
+      scale: 0.6,
+      opacity: 0,
+      stagger: 0.08,
+      ease: 'back.out(1.7)'
+    });
+
+    // Timeline cards
+    gsap.utils.toArray('.timeline-card').forEach((card, i) => {
+      gsap.from(card, {
+        scrollTrigger: { trigger: card, start: 'top 85%' },
+        duration: 0.9,
+        x: i % 2 === 0 ? -60 : 60,
+        opacity: 0,
+        rotationY: i % 2 === 0 ? -10 : 10,
+        ease: 'power3.out'
+      });
+    });
+
+    // Wishes stagger
+    gsap.from('.wish-card', {
+      scrollTrigger: { trigger: '#wishes-grid', start: 'top 85%' },
+      duration: 0.7,
+      y: 60,
+      opacity: 0,
+      stagger: 0.12,
+      ease: 'power3.out'
+    });
+
+    // Message card
+    gsap.from('#message-card', {
+      scrollTrigger: { trigger: '#message', start: 'top 80%' },
+      duration: 1.2,
+      scale: 0.85,
+      opacity: 0,
+      ease: 'power3.out'
+    });
+
+    // Fun section cards
+    gsap.from('#fun .glass', {
+      scrollTrigger: { trigger: '#fun', start: 'top 85%' },
+      duration: 0.6,
+      y: 40,
+      opacity: 0,
+      stagger: 0.1,
+      ease: 'power3.out'
+    });
+
+    // Gift & cake section
+    gsap.from('#interact .glass', {
+      scrollTrigger: { trigger: '#interact', start: 'top 85%' },
+      duration: 0.8,
+      y: 50,
+      opacity: 0,
+      stagger: 0.2,
+      ease: 'power3.out'
+    });
+
+    // Social icons stagger
+    gsap.from('#social-icons a', {
+      scrollTrigger: { trigger: '#social-icons', start: 'top 95%' },
+      duration: 0.5,
+      y: 30,
+      opacity: 0,
+      stagger: 0.1,
+      ease: 'back.out(2)'
+    });
+
+    /* ============================================================
+       MODULE : MOBILE MENU
+       ============================================================ */
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileToggle = document.getElementById('mobile-menu-toggle');
+
+    mobileToggle.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden');
+      mobileToggle.setAttribute('aria-expanded', !open);
+      document.body.style.overflow = open ? '' : 'hidden';
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    /* ============================================================
+       MODULE : SCROLL TO SECTION (utility)
+       ============================================================ */
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      closeMobileMenu();
+    }
+
+    /* ============================================================
+       MODULE : KEYBOARD NAV (Escape closes lightbox/menu)
+       ============================================================ */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeLightbox();
+        closeMobileMenu(); }
+    });
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    typeEffect();
+
+    console.log('🎉 Happy Birthday page loaded!');
+    console.log('✨ Built with ❤️ using GSAP + Tailwind CSS');
+  </script>
+</body>
+</html>
